@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- pain.html — 痛点卡骨架。最多 3 条痛点；每条 = 场景短句，不超过 2 行。
+     痛点必须是目标项目真实解决的问题（可追溯到卖点清单），不得虚构焦虑。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="card-base.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="card">
+  <div class="accent-bar"></div>
+  <h2 class="title">{{TITLE：痛点总起句，如「你是不是也遇到过」}}</h2>
+  <div class="grow stack" style="justify-content: center;">
+    <div class="item">
+      <span class="no">01</span>
+      <p class="txt">{{PAIN_1：场景化痛点，≤2行}}</p>
+    </div>
+    <div class="item">
+      <span class="no">02</span>
+      <p class="txt">{{PAIN_2}}</p>
+    </div>
+    <div class="item">
+      <span class="no">03</span>
+      <p class="txt">{{PAIN_3（可删，2条也成立）}}</p>
+    </div>
+  </div>
+  <p class="body-text">{{TURN：转折句——引出项目，如「直到我找到了 XX」}}</p>
+  <div class="footer">
+    <span class="repo">{{REPO}}</span>
+    <span>02</span>
+  </div>
+</div>
+</body>
+</html>

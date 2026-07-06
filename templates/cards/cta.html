@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- cta.html — 行动号召卡骨架（最后一张）。
+     小红书正文外链不可点：链接同时写在卡片上 + 提示「链接在评论区」。
+     QR 码可选：有 segno/qrcode 库时生成，没有就删掉该插槽，不要放假二维码。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="card-base.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="card">
+  <div class="kicker">{{KICKER：如「上手方式」}}</div>
+  <h2 class="title">{{TITLE：收尾钩子，如「三步就能跑起来」}}</h2>
+  <div class="grow stack" style="justify-content: center;">
+    <div class="item"><span class="no">1</span><p class="txt">{{STEP_1：真实安装命令或步骤}}</p></div>
+    <div class="item"><span class="no">2</span><p class="txt">{{STEP_2}}</p></div>
+    <div class="item"><span class="no">3</span><p class="txt">{{STEP_3}}</p></div>
+    <div style="margin-top:64px; padding:44px 52px; border-radius:var(--radius,20px); background:rgba(0,0,0,0.055); display:flex; align-items:center; justify-content:space-between; gap:40px;">
+      <div>
+        <p class="small" style="margin-bottom:12px;">GitHub</p>
+        <p class="body-text" style="font-family:'SF Mono',Menlo,monospace;"><b>{{REPO_URL：github.com/owner/name}}</b></p>
+      </div>
+      <!-- 可选 QR：<img src="img/qr.png" style="width:220px;height:220px;border-radius:16px;"> -->
+    </div>
+    <p class="body-text">{{CTA：互动引导，如「链接放评论区了，觉得有用点个收藏」}}</p>
+  </div>
+  <div class="footer">
+    <span class="repo">{{REPO}}</span>
+    <span>{{PAGE_NO}}</span>
+  </div>
+</div>
+</body>
+</html>

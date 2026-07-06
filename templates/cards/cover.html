@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- cover.html — 封面卡骨架。实例化时：复制到输出包 cards-src/01-cover.html，
+     替换全部 {{...}} 占位符，图片复制进 cards-src/img/ 用相对路径引用。
+     规则：钩子标题 ≤2 行（每行 ≤9 个汉字）；主视觉必须是真实截图或真实终端录制帧。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="card-base.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="card">
+  <div class="kicker">{{KICKER：栏目/人设标签，如「开源工具安利」}}</div>
+  <h1 class="display">{{HOOK：大字钩子标题，≤2行}}</h1>
+  <p class="sub">{{SUB：一句话价值主张，≤28字}}</p>
+  <div class="grow stack" style="justify-content: center;">
+    <div class="shot-frame"><img src="{{img/main-visual.png}}" alt="{{主视觉描述}}"></div>
+  </div>
+  <div class="footer">
+    <span class="repo">{{REPO：owner/name}}</span>
+    <span>01</span>
+  </div>
+</div>
+</body>
+</html>

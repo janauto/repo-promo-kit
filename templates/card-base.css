@@ -1,0 +1,172 @@
+/* card-base.css — hard constraints for 3:4 Xiaohongshu image cards (1242×1656).
+   This file defines the CANVAS, SAFE AREA and TYPOGRAPHY FLOOR. Never edit it
+   per project — all look-and-feel comes from theme.css variables:
+   --bg --ink --muted --accent --display-font --body-font --radius --texture --safe */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1242px;
+  height: 1656px;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--body-font, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif);
+  background: var(--bg, #ffffff);
+  color: var(--ink, #1a1a1a);
+  font-size: 44px;            /* body floor ≈44px; never go below 40px anywhere */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: 1242px;
+  height: 1656px;
+  padding: var(--safe, 96px);          /* safe margin ≥80px on all sides */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--texture, var(--bg, #ffffff));
+}
+
+/* ---- typography slots ---- */
+
+.kicker {                              /* eyebrow line above the title */
+  font-size: 40px;
+  letter-spacing: 0.12em;
+  color: var(--accent, #e0342b);
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+
+.display {                             /* hero headline — cover card */
+  font-family: var(--display-font, var(--body-font, "PingFang SC", sans-serif));
+  font-size: 128px;
+  line-height: 1.22;
+  font-weight: 800;
+  color: var(--ink, #1a1a1a);
+  margin-bottom: 48px;
+}
+
+.title {                               /* section headline — inner cards */
+  font-family: var(--display-font, var(--body-font, "PingFang SC", sans-serif));
+  font-size: 84px;
+  line-height: 1.28;
+  font-weight: 800;
+  margin-bottom: 48px;
+}
+
+.sub {
+  font-size: 52px;
+  line-height: 1.5;
+  color: var(--muted, #555555);
+}
+
+.body-text { font-size: 46px; }
+.body-text + .body-text { margin-top: 28px; }
+
+.small { font-size: 40px; color: var(--muted, #555555); }  /* absolute floor */
+
+em, .hl {                              /* inline highlight */
+  font-style: normal;
+  color: var(--accent, #e0342b);
+  font-weight: 700;
+}
+
+/* ---- layout utilities ---- */
+
+.grow { flex: 1 1 auto; min-height: 0; }
+.stack > * + * { margin-top: 36px; }
+
+.accent-bar {                          /* thick brand rule */
+  width: 160px;
+  height: 16px;
+  background: var(--accent, #e0342b);
+  border-radius: var(--radius, 8px);
+  margin-bottom: 56px;
+}
+
+/* ---- list items (pain points, features, steps) ---- */
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+.item + .item { margin-top: 48px; }
+
+.item .no {                            /* big index number / emoji slot */
+  font-family: var(--display-font, inherit);
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--accent, #e0342b);
+  line-height: 1.2;
+  flex: 0 0 auto;
+  min-width: 88px;
+}
+.item .txt { font-size: 46px; line-height: 1.55; }
+.item .txt b { font-size: 50px; }
+
+/* ---- screenshot handling ---- */
+
+.shot-frame {
+  border-radius: var(--radius, 20px);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  border: 3px solid rgba(0, 0, 0, 0.08);
+}
+.shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;                        /* NEVER stretch: width-fit, natural height */
+}
+.shot-frame.fill {                     /* fixed-height crop variant */
+  height: 100%;
+}
+.shot-frame.fill img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* ---- footer ---- */
+
+.footer {
+  margin-top: auto;
+  padding-top: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 40px;
+  color: var(--muted, #555555);
+}
+.footer .repo { font-weight: 600; letter-spacing: 0.02em; }
+
+/* ---- tags / badges ---- */
+
+.tag {
+  display: inline-block;
+  font-size: 40px;
+  font-weight: 600;
+  padding: 12px 32px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #e0342b) 12%, transparent);
+  color: var(--accent, #e0342b);
+  margin: 0 20px 20px 0;
+}
+
+/* ---- code block (walkthrough mode / CLI projects) ---- */
+
+.code {
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 40px;
+  line-height: 1.7;
+  background: rgba(0, 0, 0, 0.85);
+  color: #e6e6e6;
+  padding: 48px;
+  border-radius: var(--radius, 20px);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
