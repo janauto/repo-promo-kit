@@ -1,122 +1,167 @@
-# repo-promo-kit
+<h1 align="center">repo-promo-kit</h1>
 
-**Turn any open-source repo into a ready-to-post promo pack** — Twitter thread + Xiaohongshu post, real demo video/GIF, 3:4 image cards. All powered by real execution, never fake.
+<p align="center">
+  <strong>Turn any open-source repo into a ready-to-post promo pack</strong><br/>
+  Twitter thread + Xiaohongshu post + real demo video/GIF + 3:4 image cards — generated from real execution, never faked.
+</p>
 
-## What it does
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude_Code-Skill-8A63D2.svg" alt="Claude Code Skill" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" />
+  <img src="https://img.shields.io/badge/runtime_deps-zero-brightgreen.svg" alt="Zero runtime deps" />
+  <img src="https://img.shields.io/badge/platforms-Twitter_·_小红书-ff2442.svg" alt="Platforms" />
+</p>
 
-This is a Claude Code skill that generates a complete social media promotion package for any open-source project:
-
-- **Twitter**: Thread (7 pushes, ≤280 chars each) + alternative single-tweet version
-- **Xiaohongshu (小红书)**: 3 candidate titles + 500–800 word post + 5–8 hashtags + 5–7 image cards (3:4, 1242×1656)
-- **Media**: MP4 demo video (horizontal + vertical 3:4), GIF, real screenshots
-- **Publishing guide**: Checklist per platform + regeneration commands
-
-Output directory: `<repo>/promo/YYYY-MM-DD/` — ready to hand off to you for manual posting.
-
-## Core principle
-
-**Honesty first.** All demo video comes from actually running the project. Can't run it? → walkthrough mode (code walkthrough cards + architecture diagrams) with honest language ("as the code shows" not "I tested"). Never fake a number, user count, or performance metric. One caught lie breaks reader trust forever.
-
-## Installation
-
-### For Claude Code users
-
-1. Install the skill to your Claude environment:
-   ```bash
-   git clone https://github.com/janauto/repo-promo-kit ~/.claude/skills/repo-promo-kit
-   ```
-
-2. The skill is now available globally. Trigger it by saying:
-   - "promote my repo" / "推广这个项目"
-   - "make a Twitter thread for this" / "发小红书文案"
-   - "generate promo content for X" in any Claude Code session
-
-### For developers building on top
-
-Clone the repo and study the architecture:
-
-```bash
-git clone https://github.com/janauto/repo-promo-kit
-cd repo-promo-kit
-```
-
-Key files:
-- `SKILL.md` — 7-phase workflow (environment → project analysis → recording → copywriting → card design → packaging)
-- `scripts/` — Python/Bash tools (environment detection, web recording, terminal replay, card rendering, media conversion)
-- `templates/` — HTML card skeletons + CSS constraints (never let AI taste show)
-- `references/` — playbooks (Twitter structure, Xiaohongshu formula, video specs, design rules)
-
-## Requirements
-
-### Hard baseline (Phase 0 checks these)
-- `playwright` + `chromium` binary (Python Playwright, can be installed with `python3 -m playwright install chromium`)
-- `ffmpeg` (video conversion)
-- `python3`
-
-### Optional (graceful fallback if missing)
-- `vhs` — best CLI recording tool (if absent, falls back to HTML terminal replay)
-- `shot-scraper` — web screenshot tool (if absent, uses Playwright)
-- `pillow` (Python) — card image downscaling (if absent, outputs at 2x resolution)
-
-## Usage
-
-In any Claude Code session:
-
-```
-帮我把 palette-gen 这个项目推广到 Twitter 和小红书
-```
-
-or
-
-```
-Turn https://github.com/demo/my-cli into a Twitter thread + Xiaohongshu post with real demo video
-```
-
-The skill will:
-1. **Analyze** the project (README + code)
-2. **Run** it to generate real demo (5-minute timeout, silent failure → walkthrough mode)
-3. **Record** horizontal video (Twitter) + vertical (Xiaohongshu), GIF for the hook tweet
-4. **Screenshot** key moments
-5. **Write** Twitter thread (7 pushes, fact-checked against codebase) + Xiaohongshu post (3 titles, 6-segment copy)
-6. **Design** 5–7 image cards (3:4) with a CSS theme
-7. **Package** everything into `promo/YYYY-MM-DD/` with publish checklists and regeneration recipes
-
-Output example: [palette-gen promo pack (walkthrough)](https://github.com/janauto/repo-promo-kit/tree/main/examples/palette-gen)
-
-## Honesty rules (non-negotiable)
-
-1. **All demo video must come from real execution.** Terminal replay (record_terminal.py) can only show real command output; the typing rhythm is simulated but the output is fact.
-2. **Never fabricate** star counts, user numbers, performance numbers, or user testimonials. Comparisons use only verifiable facts (feature presence, step count, version).
-3. Seed data must be realistic — never show a dashboard with fake business metrics.
-4. **walkthrough mode** (when the project can't run): content uses code-walkthrough cards + architecture diagrams. Copy avoids "I tested" / "in practice" / "blazing fast" — instead "the code shows" / "the design supports" / "according to the docs".
-5. Video speedup, replay timing — all documented in `regenerate.md`; speed labels ("2x speed") in copy.
-
-## Guided tour
-
-1. **Read SKILL.md** for the 7-phase architecture
-2. **Run on your own project**: trigger the skill and watch how it works end-to-end
-3. **Tweak the playbooks** in `references/` for your voice (Twitter hook formulas, Xiaohongshu structure, design themes)
-4. **Extend the card templates** in `templates/cards/` if you want more card types
-
-## Design notes
-
-- **No AI taste.** 6-direction design aesthetic rotation (magazine/terminal/notebook/brutalism/blueprint/collage) to avoid "looks like an AI made it." Same repo can't repeat the same direction twice.
-- **Screenshots as code.** All video, GIF, and images are generated by scripts, not hand-drawn. Cards are HTML+CSS. Regenerate any time the project updates.
-- **Fallback at every level.** No tool? Degrade, don't block. Missing vhs → HTML terminal replay. No web server → file:// URL. Can't run → walkthrough mode.
-
-## Examples
-
-- **Web UI (live)**: [palette-gen demo package](examples/palette-gen) — real Playwright recording, screenshot gallery, 5 polished cards
-- **Config package (walkthrough)**: [right-model-right-job](examples/right-model-right-job) — pure Markdown, generates architecture/code-walkthrough cards instead, honest about not having run anything
-
-## License
-
-MIT
-
-## Contributing
-
-Issues and PRs welcome. Keep honesty first — if a change risks faking demos or fuzzy language, it won't land.
+<p align="center">
+  <a href="#quick-start"><strong>Quick Start</strong></a> ·
+  <a href="#what-it-produces"><strong>What it produces</strong></a> ·
+  <a href="#how-it-works"><strong>How it works</strong></a> ·
+  <a href="#honesty-first"><strong>Honesty rules</strong></a> ·
+  <a href="../../issues"><strong>Issues</strong></a>
+</p>
 
 ---
 
-Built for [砺 (Forge)](https://github.com/janauto/forge-ai-workspace) — the AI-native R&D workspace where AI is witness, not judge.
+## What it produces
+
+Point it at a repo. It runs the project, records the demo, writes the copy, and designs the cards — then hands you a folder you post by hand.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/demo-web.gif" alt="Live demo recording of a web project" /><br/>
+      <sub><b>Real demo GIF</b> — scripted browser recording, not a mockup</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/demo-cli-terminal.png" alt="Terminal replay of a CLI tool" /><br/>
+      <sub><b>CLI terminal replay</b> — shows real command output (works with zero recording tools installed)</sub>
+    </td>
+  </tr>
+</table>
+
+**Xiaohongshu (小红书) image cards** — 3:4, 1242×1656, a fresh design theme each run:
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/assets/cards-web-gallery.png" alt="5 cards, magazine theme, for a web project" /><br/>
+      <sub><b>Live mode</b> — real screenshots baked into the cards (magazine theme)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/assets/cards-walkthrough-gallery.png" alt="7 cards, blueprint theme, for a config package" /><br/>
+      <sub><b>Walkthrough mode</b> — project can't run? Code-walkthrough + architecture cards instead, honestly labeled (blueprint theme)</sub>
+    </td>
+  </tr>
+</table>
+
+Every run outputs one folder, ready to copy-paste into each platform:
+
+```
+promo/YYYY-MM-DD/
+├── twitter/            thread.md · alt-single-tweet.md · media/(mp4·gif·png)
+├── xiaohongshu/        post.md · cards/(png) · cards-src/(html+theme) · media/
+├── assets/             demo.webm · steps.json · run-log.md · raw screenshots
+├── publish-checklist.md   per-platform posting steps
+└── regenerate.md          exact commands to rebuild every asset
+```
+
+## How it works
+
+Seven phases. It picks the right recording tool for the project type, and **degrades instead of blocking** whenever a tool is missing or the project won't run.
+
+```mermaid
+flowchart LR
+    A[Phase 0<br/>Detect tools] --> B[Phase 1<br/>Analyze repo]
+    B --> C{Can it run?}
+    C -->|yes| D[Phase 2-3<br/>Run + record<br/>real demo]
+    C -->|no| E[Phase 2-3<br/>walkthrough mode<br/>code + diagram cards]
+    D --> F[Phase 4<br/>Write copy<br/>Twitter + 小红书]
+    E --> F
+    F --> G[Phase 5<br/>Render 3:4 cards]
+    G --> H[Phase 6<br/>Package + checklist]
+```
+
+| Project type | Demo captured by |
+|---|---|
+| **Web UI** | Playwright records a scripted browser session → MP4 + GIF (horizontal for Twitter, vertical 3:4 for Xiaohongshu) |
+| **CLI** | `vhs` if installed → else `asciinema` → else built-in HTML terminal replay (**zero extra deps**) |
+| **Library / config / docs** | Walkthrough mode: architecture + code-walkthrough cards, no faked UI |
+
+## Quick Start
+
+### 1. Prerequisites
+
+| Dependency | Required? | Purpose | Check |
+|---|:---:|---|---|
+| Claude Code | ✅ | Runs the skill | — |
+| Python 3 + Playwright + Chromium | ✅ | Screenshots, video, card rendering | `python3 -m playwright install chromium` |
+| ffmpeg | ✅ | Video/GIF conversion | `ffmpeg -version` |
+| Pillow (Python) | ➖ | Crisp card downscaling (falls back to 2x) | `python3 -c "import PIL"` |
+| vhs / shot-scraper | ➖ | Nicer CLI/web capture (auto-fallback if absent) | — |
+
+Phase 0 checks all of these and tells you exactly what to install — nothing blocks the run.
+
+### 2. Install
+
+```bash
+git clone https://github.com/janauto/repo-promo-kit ~/.claude/skills/repo-promo-kit
+```
+
+That's it — no build step, no runtime config. The skill is now available globally in Claude Code.
+
+### 3. Use it
+
+In any Claude Code session, just ask in plain language:
+
+```
+帮我把这个项目推广到小红书和 Twitter
+```
+```
+Turn https://github.com/OWNER/REPO into a Twitter thread + Xiaohongshu post with a real demo video
+```
+
+The skill takes over from there and drops the finished pack in `<repo>/promo/YYYY-MM-DD/`.
+
+<details>
+<summary><strong>Verify the install</strong></summary>
+
+The skill is a config package — its "smoke test" is that Claude Code picks it up. After cloning, start a Claude Code session and say *"promote my repo"*. The `repo-promo-kit` skill should trigger and begin Phase 0 (environment detection). If it doesn't, confirm the clone landed in `~/.claude/skills/repo-promo-kit/` and that `SKILL.md` sits at its root.
+
+</details>
+
+## Honesty first
+
+The whole point is traffic that lasts, and that dies the moment a reader catches a faked demo. So the rules are hard:
+
+- **Every demo comes from real execution.** Terminal replay only shows real command output; typing rhythm is animated, the output is fact.
+- **No fabricated numbers** — stars, users, benchmarks, testimonials. Comparisons use only verifiable facts (feature present/absent, step count, version).
+- **Can't run the project?** It switches to walkthrough mode and the copy drops "I tested" / "实测" for "the code shows" / "从代码看" — and says so in the publish checklist.
+- **Speed-ups and simulated timing** are logged in `regenerate.md`; a sped-up clip gets a `2x speed` label in the copy.
+
+## What's inside
+
+| Path | Role |
+|---|---|
+| `SKILL.md` | The 7-phase workflow + honesty rules + Chinese writing standards |
+| `scripts/` | `detect_env` · `record_web` · `record_terminal` · `render_cards` · `capture_web` · `convert_media` |
+| `templates/` | Card HTML skeletons + `card-base.css` (hard layout constraints) + terminal-replay player |
+| `references/` | Playbooks: Twitter structure, 小红书 formula, video specs, card design (6 anti-AI-taste themes) |
+
+The card themes rotate across six directions (magazine / terminal / notebook / brutalism / blueprint / collage) so output never looks like the same AI template twice.
+
+## Contributing
+
+Issues and PRs welcome. One bar for anything that touches generation: **it must not make faking easier.** Changes that risk fabricated demos or weasel-word copy won't land.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+<p align="center">
+  <sub>Built alongside <b>砺 / Forge</b> — an AI-native R&D workspace built on one principle: AI is a witness, not a judge.</sub><br/>
+  <a href="#repo-promo-kit"><sub>⬆ Back to top</sub></a>
+</p>
